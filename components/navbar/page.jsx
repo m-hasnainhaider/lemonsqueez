@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import supabase from "@/config/supabaseClient";
+// import supabase from "@/config/supabaseClient";
 import { useRouter } from "next/navigation";
 
 function LemonLogo() {
@@ -65,18 +65,18 @@ export default function Navbar() {
 
   useEffect(() => {
     // 1. Get current session when page loads
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session); // Gives object (truthy) OR null (falsy)
-    });
+    // supabase.auth.getSession().then(({ data: { session } }) => {
+    //   setSession(session); // Gives object (truthy) OR null (falsy)
+    // });
 
-    // 2. Automatically update whenever user logs in or logs out
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-    });
+    // // 2. Automatically update whenever user logs in or logs out
+    // const {
+    //   data: { subscription },
+    // } = supabase.auth.onAuthStateChange((_event, session) => {
+    //   setSession(session);
+    // });
 
-    return () => subscription.unsubscribe();
+    // return () => subscription.unsubscribe();
   }, []);
   return (
     <header className="relative w-full bg-[#5b4ff5] font-sans">
