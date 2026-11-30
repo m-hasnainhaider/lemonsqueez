@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FcGoogle } from "react-icons/fc";
 import { FaTwitter } from "react-icons/fa";
 import { useState } from "react";
-import supabase from "@/config/supabaseClient";
+// import supabase from "@/config/supabaseClient";
 import { useRouter } from "next/navigation";
 export default function Login() {
   const router=useRouter();
@@ -16,24 +16,24 @@ export default function Login() {
       [name]: type === "checkbox" ? checked : value,
     }));
   };
-  const loginNow = async (e) => {
-    try {
-      e.preventDefault();
-      let { data, error } = await supabase.auth.signInWithPassword({
-        email: formdata.email,
-        password: formdata.password,
-      });
-      if(data?.session){
-        router.refresh()
-        router.push('/dashboard');
-      }
-      else{
-        alert(error.message);
-      }
-    } catch (error) {
-      console.log("Error in the api")
-    }
-  };
+  // const loginNow = async (e) => {
+  //   try {
+  //     e.preventDefault();
+  //     let { data, error } = await supabase.auth.signInWithPassword({
+  //       email: formdata.email,
+  //       password: formdata.password,
+  //     });
+  //     if(data?.session){
+  //       router.refresh()
+  //       router.push('/dashboard');
+  //     }
+  //     else{
+  //       alert(error.message);
+  //     }
+  //   } catch (error) {
+  //     console.log("Error in the api")
+  //   }
+  // };
 
   return (
     <>
