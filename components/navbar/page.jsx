@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import Link from "next/link";
-// import supabase from "@/config/supabaseClient";
+import supabase from "@/config/supabaseClient";
 import { useRouter } from "next/navigation";
 
 function LemonLogo() {
